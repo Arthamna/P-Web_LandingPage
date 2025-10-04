@@ -79,13 +79,10 @@
       const mobileMenu = document.getElementById('mobileMenu');
     
       function toggleMenu(){
-        // toggle class hidden; hasil toggle = true kalau sekarang class hidden ada
         const isHiddenNow = mobileMenu.classList.toggle('hidden');
-        // jika hidden sekarang true => menu tertutup => aria-expanded false
         menuBtn.setAttribute('aria-expanded', String(!isHiddenNow));
       }
     
-      // tutup menu jika klik di luar (berguna pada layar kecil)
       document.addEventListener('click', (e) => {
         if (!mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) {
           if (!mobileMenu.classList.contains('hidden')) {
@@ -95,7 +92,6 @@
         }
       });
     
-      // optional: tutup menu saat resize ke >= lg
       window.addEventListener('resize', () => {
         if (window.innerWidth >= 1024) {
           mobileMenu.classList.add('hidden');
@@ -169,11 +165,15 @@
         <img src="assets/img/partners/Shopee.svg" class="h-[56px] lg:h-[35px] grayscale opacity-20 hover:grayscale-0 hover:opacity-100 transition duration-500" alt="">
       </section>
       
-      <!-- Booking Hotel Section -->
-      <section class="grid grid-cols-1 lg:grid-cols-2 pt-16 pb-8 lg:pb-56 md:mb-64 sm:mb-32">
+     <!-- Booking Hotel Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 pt-16 pb-8 lg:pb-56 md:mb-64 sm:mb-32">
       <div data-aos="fade-right" data-aos-duration="700" class="pt-12 text-center lg:text-left">
-        <h2 class="mb-4 text-4xl md:text-5xl text-[#094067] font-extrabold leading-tight pr-0 xl:pr-8">Mau Cari Penginapan Terdekat? Disini Aja! </h2>
-        <p class="mb-8 text-base md:text-lg tracking-wide leading-8 font-medium text-[#5F6C7B] pr-0 xl:pr-24">Tenang aja, website ini juga menyediakan list penginapan terdekat!</p>
+        <h2 class="mb-4 text-4xl md:text-5xl text-[#094067] font-extrabold leading-tight pr-0 xl:pr-8">
+          Mau Cari Penginapan Terdekat? Disini Aja!
+        </h2>
+        <p class="mb-8 text-base md:text-lg tracking-wide leading-8 font-medium text-[#5F6C7B] pr-0 xl:pr-24">
+          Tenang aja, website ini juga menyediakan list penginapan terdekat!
+        </p>
         <button class="w-full lg:w-fit px-9 py-5 bg-[#e39daf] flex items-center justify-center text-white font-semibold rounded-md shadow-[0_6px_30px_rgba(61,169,252,0.6)] space-x-2.5 hover:bg-[#3498E4] transition-colors duration-300">
           <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
             <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
@@ -183,11 +183,16 @@
           <span>Cari Penginapan</span>
         </button>
       </div>
-      <div data-aos="fade-left" data-aos-duration="700" class="relative">
-        <!-- gambar kalau selain di laptop (large), hidden -->
-        <img src="assets/img/booking-hotel.webp" class="relative lg:absolute top-0 lg:-top-40 -left-32 md:hidden lg:-left-40 xl:-left-12 min-w-[620px]" alt="">
-      </div>
-    </section>
+
+  <div data-aos="fade-left" data-aos-duration="700" class="relative">
+    <img
+      src="assets/img/booking-hotel.webp"
+      class="relative lg:absolute top-0 lg:-top-40 lg:-left-40 xl:-left-12 block md:hidden lg:block lg:min-w-[620px]"
+      alt="Booking Hotel"
+    />
+  </div>
+</section>
+
 
     <!-- FAQ Section -->
     <section data-aos="fade-up" data-aos-delay="50" data-aos-duration="500" class="w-full py-12 flex flex-col items-center mb-24 overflow-x-hidden">
